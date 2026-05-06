@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auxiliar de Performance - FF</title>
+    <style>
+        body { background-color: #0c0c0c; color: #e0e0e0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 15px; }
+        .card { background: #1a1a1a; border-radius: 12px; padding: 20px; border-left: 5px solid #ffde00; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        h2 { color: #ffde00; text-transform: uppercase; font-size: 1.2rem; margin-top: 0; }
+        input { width: 100%; padding: 10px; margin: 10px 0; background: #252525; border: 1px solid #444; color: #fff; border-radius: 5px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #ffde00; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; color: #000; transition: 0.3s; }
+        button:hover { background: #c7ad00; }
+        .checklist { text-align: left; list-style: none; padding: 0; }
+        .checklist li { margin-bottom: 10px; font-size: 0.9rem; border-bottom: 1px solid #333; padding-bottom: 5px; }
+        .result { margin-top: 15px; padding: 10px; background: #222; border-radius: 5px; display: none; }
+        .highlight { color: #ffde00; font-weight: bold; }
+        .warning { color: #ff6b6b; font-size: 0.8rem; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <div style="text-align: center; margin-bottom: 30px;">
+        <h1 style="color: #ffde00; margin-bottom: 5px;">HUB DE TREINO FF</h1>
+        <p style="font-size: 0.8rem; color: #888;">MODO FULL CAPA - SEM PINAR</p>
+    </div>
+
+    <!-- Calculadora de DPI Adaptativa -->
+    <div class="card">
+        <h2>⚡ CONFIG FULL CAPA</h2>
+        <p style="font-size: 0.8rem;">Sensibilidade alta para levantar a mira rapidamente:</p>
+        <input type="number" id="dpiAtual" placeholder="Digite sua DPI">
+        <button onclick="calcularSensi()">GERAR SENSI ONE TAP</button>
+        
+        <div id="resultado" class="result">
+            <p>Geral: <span class="highlight" id="resGeral"></span></p>
+            <p>Ponto Vermelho: <span class="highlight" id="resRed"></span></p>
+            <p>Mira 2x: <span class="highlight" id="res2x"></span></p>
+            <p>Mira 4x: <span class="highlight" id="res4x"></span></p>
+            <p class="warning">💡 Dica: Ajuste o botão de disparo para o meio da tela e tamanho entre 45% e 55%.</p>
+        </div>
+    </div>
+
+    <!-- Checklist de Aquecimento -->
+    <div class="card">
+        <h2>🔥 TÉCNICA PARA NÃO GRUDAR</h2>
+        <ul class="checklist">
+            <li>✅ Não segure o tiro muito tempo, dê toques rápidos</li>
+            <li>✅ Faça o movimento de "J" ou puxada reta e seca</li>
+            <li>✅ Se a mira grudar no peito, pare e puxe novamente</li>
+            <li>✅ Sensibilidade alta ajuda a pular do peito para a cabeça</li>
+        </ul>
+    </div>
+
+    <script>
+        function calcularSensi() {
+            let dpi = document.getElementById('dpiAtual').value;
+            if(!dpi) { alert("Digite sua DPI primeiro!"); return; }
+
+            // LÓGICA FULL CAPA: Valores altos para fluidez
+            // Geral bem alta para não travar
+            document.getElementById('resGeral').innerText = "98 - 100"; 
+            
+            // Red Dot precisa ser alta para levantar sem esforço
+            document.getElementById('resRed').innerText = "95 - 100";
+            
+            // 2x e 4x um pouco menores mas ainda altas para não grudar
+            document.getElementById('res2x').innerText = "92 - 98";
+            document.getElementById('res4x').innerText = "90 - 95";
+            
+            document.getElementById('resultado').style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
+
